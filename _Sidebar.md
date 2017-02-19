@@ -1,1 +1,1 @@
-Home
+[Home](https://github.com/llrussell/arch-template/wiki)
