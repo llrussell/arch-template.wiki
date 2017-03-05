@@ -1,5 +1,8 @@
-My Tech Notes
-DOCKER ——————————————— docker push localhost:5000/test-img
+
+
+DOCKER
+- 
+docker push localhost:5000/test-img
 docker services typically located at: /usr/lib/systemd/system/docker.service or /etc/systemd/system/docker.service.d
 command to see docker deamon status: systemctl status docker.service
 show environment paths:
@@ -40,22 +43,28 @@ docker ps -a | grep 'weeks ago' | awk '{print $1}' | xargs --no-run-if-empty doc
 docker rm `docker ps --no-trunc -aq`
 will remove all containers in an elegant way. docker system prune
 The official way is: docker rm `docker ps -aq` The docker maintainers have indicated there will be no command for this - and you compose the commands like that:
-JENKINS ——————————
+
+JENKINS 
+——————————
 sudo service jenkins stop sudo service jenkins start sudo service jenkins restart
 /etc/sysconfig/jenkins
 JENKINS_JAVA_OPTIONS="-Djava.awt.headless=true -Xmx2048m - Dhttp.proxyHost=‘SOME PROXY IP ADDRESS’ -Dhttp.proxyPort='8080' - Dhttp.nonProxyHosts=‘IP TO IGNORE | IP REGEX to IGNORE’ - Dhttps.proxyHost=‘PROXY IP’ -Dhttps.proxyPort='8080' - Dhudson.model.ParametersAction.safeParameters=GITHUB_PR_HEAD_SHA,GITHUB _PR_SOURCE_REPO_OWNER,GITHUB_PR_COND_REF,GITHUB_PR_CAUSE_SKI P,GITHUB_PR_NUMBER,GITHUB_PR_STATE,GITHUB_PR_TRIGGER_SENDER_AU THOR,GITHUB_PR_TRIGGER_SENDER_EMAIL,GITHUB_PR_COMMIT_AUTHOR_N AME,GITHUB_PR_COMMIT_AUTHOR_EMAIL,GITHUB_PR_TARGET_BRANCH,GIT HUB_PR_SOURCE_BRANCH,GITHUB_PR_AUTHOR_EMAIL,GITHUB_PR_AUTHOR _EMAIL,GITHUB_PR_TITLE,GITHUB_PR_URL,GITHUB_PR_SOURCE_REPO_OWN ER,GITHUB_PR_HEAD_SHA"
+
 UPDATING NEXUS JAVA CERTS
-—————————————————— export java_certificate_host=host.com export java_certificate_port=443
+——————————————————
+export java_certificate_host=host.com export java_certificate_port=443
 export java_certificate_alias=host.com
 echo -n | openssl s_client -connect host.com:443 | sed -ne '/-BEGIN CERTIFICATE-/,/- END CERTIFICATE-/p' > /tmp/host.com.crt
 updating keytool:
 keytool -import -noprompt -trustcacerts -alias host.com -file /tmp/host.com.crt - keystore /usr/java/latest/jre/bin/lib/security/cacerts -storepass changeit
+
 GIT
 —————————————
 git cleanup script :
 look it up first
 git branch -r --merged | grep -v master | grep -v develop | grep -v release | grep -v hotfix | grep origin | sed 's/origin\//:/' | xargs -n 1 echo
 git branch -r --merged | grep -v master | grep -v develop | grep -v release | grep -v hotfix | grep origin | sed 's/origin\//:/' | xargs -n 1 git push --delete origin
+
 GENERAL
 —————————————
 find running process PID by CMD
@@ -69,7 +78,12 @@ mkfs.ext3 /dev/xvdb
 df -h — to view disk info
 Converting maven to grade.
 grade init —type pom
-SHELL SCRIPT ———————————————— start a micro service
+
+SHELL SCRIPT 
+————————————————
+ 
+## start a micro service
+
 cat <<'EOF' >> ./id_rsa
 -----BEGIN RSA PRIVATE KEY----- XXXXXX
 XXXXXX
@@ -82,7 +96,9 @@ nohup java -jar /usr/local/microservices/${ARTIFACT_ID}/${ARTIFACT_ID}.war 1>/de
 echo '${ARTIFACT_ID} started with PID:' \$!
 "
 ssh -o StrictHostKeyChecking=no -i id_rsa ${USERNAME}@${HOST} "${SCRIPT}"
-stop a micro service
+
+## stop a micro service
+
 cat <<'EOF' > ./id_rsa
 -----BEGIN RSA PRIVATE KEY----- XXXXXXX
 XXXXXXX
